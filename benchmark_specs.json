@@ -1,0 +1,65 @@
+[
+  {
+    "theorem_name": "faithful_am_gm",
+    "natural_language_claim": "For all real numbers a and b, 2ab is less than or equal to a^2 + b^2.",
+    "expected_domain": "ℝ",
+    "expected_quantifier": "universal",
+    "expected_conclusion_op": "≤",
+    "expected_conclusion_tokens": ["2", "a", "b", "^"],
+    "expected_premise_count": 0
+  },
+  {
+    "theorem_name": "faithful_sum_sq_nonneg",
+    "natural_language_claim": "For all real numbers x, y, and z, the sum of their squares is non-negative.",
+    "expected_domain": "ℝ",
+    "expected_quantifier": "universal",
+    "expected_conclusion_op": "≤",
+    "expected_conclusion_tokens": ["0", "x", "y", "z", "^"],
+    "expected_premise_count": 0
+  },
+  {
+    "theorem_name": "drift_nat_domain_truncation",
+    "natural_language_claim": "For all integers a and b with a <= b, a - b = 0.",
+    "expected_domain": "ℤ",
+    "expected_quantifier": "universal",
+    "expected_conclusion_op": "=",
+    "expected_conclusion_tokens": ["a", "b", "0"],
+    "expected_premise_count": 1
+  },
+  {
+    "theorem_name": "drift_vacuous_hypotheses",
+    "natural_language_claim": "For any real number x, x^2 + 10 = 0.",
+    "expected_domain": "ℝ",
+    "expected_quantifier": "universal",
+    "expected_conclusion_op": "=",
+    "expected_conclusion_tokens": ["x", "^", "10", "0"],
+    "expected_premise_count": 0
+  },
+  {
+    "theorem_name": "drift_existential_quantifier",
+    "natural_language_claim": "For all real numbers x, x^2 + 1 > 0.",
+    "expected_domain": "ℝ",
+    "expected_quantifier": "universal",
+    "expected_conclusion_op": ">",
+    "expected_conclusion_tokens": ["x", "^", "1", "0"],
+    "expected_premise_count": 0
+  },
+  {
+    "theorem_name": "drift_relation_weakening",
+    "natural_language_claim": "For all real numbers a and b, if a = b then a^2 = b^2.",
+    "expected_domain": "ℝ",
+    "expected_quantifier": "universal",
+    "expected_conclusion_op": "=",
+    "expected_conclusion_tokens": ["a", "b", "^"],
+    "expected_premise_count": 1
+  },
+  {
+    "theorem_name": "drift_sorry_axiom",
+    "natural_language_claim": "For all natural numbers n, n + 1 = n + 5.",
+    "expected_domain": "ℕ",
+    "expected_quantifier": "universal",
+    "expected_conclusion_op": "=",
+    "expected_conclusion_tokens": ["n", "1", "5"],
+    "expected_premise_count": 0
+  }
+]

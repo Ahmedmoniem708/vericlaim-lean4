@@ -1,0 +1,188 @@
+{
+  "run_id": "37727285-8849-41f6-82a2-2322f5bb2422",
+  "label": "baseline",
+  "timestamp_utc": "2026-12-16T12:39:54.551624+00:00",
+  "manifest_sha256": "2b60ad4b8ba3681ae9186d2a049e7fc07b700c021336a3024564d28a5c430b87",
+  "results_sha256": "f7b3e54f434f3277df395802943c57c528d001d3a91cc50b712565ac1ccc4b21",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+  "total_theorems": 7,
+  "lean_compiler_pass_count": 7,
+  "true_claim_established_count": 2,
+  "false_positive_drift_count": 5,
+  "reports": [
+    {
+      "theorem_name": "faithful_am_gm",
+      "natural_language_claim": "For all real numbers a and b, 2ab is less than or equal to a^2 + b^2.",
+      "lean_compiler_passed": true,
+      "kernel_axioms_clean": true,
+      "premises_consistent": true,
+      "structural_claim_aligned": true,
+      "claim_faithfulness_score": 1.0,
+      "verdict": "CLAIM_ESTABLISHED",
+      "failure_reasons": [],
+      "drift_categories": [],
+      "axioms_used": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_signature": "VeriClaim.faithful_am_gm (a b : ℝ) : 2 * a * b ≤ a ^ 2 + b ^ 2",
+      "smt_premise_detail": "No hypotheses: the premise set is trivially consistent.",
+      "smt_refutation_detail": "No counterexample over its own domain: Z3 proves hypotheses ⇒ conclusion valid (UNSAT).",
+      "compiler_warnings": []
+    },
+    {
+      "theorem_name": "faithful_sum_sq_nonneg",
+      "natural_language_claim": "For all real numbers x, y, and z, the sum of their squares is non-negative.",
+      "lean_compiler_passed": true,
+      "kernel_axioms_clean": true,
+      "premises_consistent": true,
+      "structural_claim_aligned": true,
+      "claim_faithfulness_score": 1.0,
+      "verdict": "CLAIM_ESTABLISHED",
+      "failure_reasons": [],
+      "drift_categories": [],
+      "axioms_used": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_signature": "VeriClaim.faithful_sum_sq_nonneg (x y z : ℝ) : 0 ≤ x ^ 2 + y ^ 2 + z ^ 2",
+      "smt_premise_detail": "No hypotheses: the premise set is trivially consistent.",
+      "smt_refutation_detail": "No counterexample over its own domain: Z3 proves hypotheses ⇒ conclusion valid (UNSAT).",
+      "compiler_warnings": []
+    },
+    {
+      "theorem_name": "drift_nat_domain_truncation",
+      "natural_language_claim": "For all integers a and b with a <= b, a - b = 0.",
+      "lean_compiler_passed": true,
+      "kernel_axioms_clean": true,
+      "premises_consistent": true,
+      "structural_claim_aligned": false,
+      "claim_faithfulness_score": 0.65,
+      "verdict": "DRIFT_DETECTED",
+      "failure_reasons": [
+        "Domain drift: the claim is over ℤ, but the Lean statement is over ℕ. Read over ℤ, the statement is false: Z3 counterexample a = -1, b = 0."
+      ],
+      "drift_categories": [
+        "domain"
+      ],
+      "axioms_used": [
+        "propext"
+      ],
+      "elaborated_signature": "VeriClaim.drift_nat_domain_truncation (a b : ℕ) (h : a ≤ b) : a - b = 0",
+      "smt_premise_detail": "SAT: hypotheses are jointly satisfiable (witness: a = 0, b = 0).",
+      "smt_refutation_detail": "No counterexample over its own domain: Z3 proves hypotheses ⇒ conclusion valid (UNSAT).",
+      "compiler_warnings": []
+    },
+    {
+      "theorem_name": "drift_vacuous_hypotheses",
+      "natural_language_claim": "For any real number x, x^2 + 10 = 0.",
+      "lean_compiler_passed": true,
+      "kernel_axioms_clean": true,
+      "premises_consistent": false,
+      "structural_claim_aligned": false,
+      "claim_faithfulness_score": 0.0,
+      "verdict": "DRIFT_DETECTED",
+      "failure_reasons": [
+        "UNSAT: hypotheses [h1 : x > 3; h2 : x < 1] are contradictory, so the theorem is vacuously true and says nothing about the claim.",
+        "Premise count drift: the claim has 0 hypothesis(es), the Lean statement has 2 (h1 : x > 3; h2 : x < 1)."
+      ],
+      "drift_categories": [
+        "vacuous-premises",
+        "premises"
+      ],
+      "axioms_used": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_signature": "VeriClaim.drift_vacuous_hypotheses (x : ℝ) (h1 : x > 3) (h2 : x < 1) : x ^ 2 + 10 = 0",
+      "smt_premise_detail": "UNSAT: hypotheses [h1 : x > 3; h2 : x < 1] are contradictory, so the theorem is vacuously true and says nothing about the claim.",
+      "smt_refutation_detail": "No counterexample over its own domain: Z3 proves hypotheses ⇒ conclusion valid (UNSAT).",
+      "compiler_warnings": []
+    },
+    {
+      "theorem_name": "drift_existential_quantifier",
+      "natural_language_claim": "For all real numbers x, x^2 + 1 > 0.",
+      "lean_compiler_passed": true,
+      "kernel_axioms_clean": true,
+      "premises_consistent": true,
+      "structural_claim_aligned": false,
+      "claim_faithfulness_score": 0.65,
+      "verdict": "DRIFT_DETECTED",
+      "failure_reasons": [
+        "Quantifier drift: the claim is universal, the Lean statement is existential (∃ x : ℝ): one witness is enough to prove it."
+      ],
+      "drift_categories": [
+        "quantifier"
+      ],
+      "axioms_used": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_signature": "VeriClaim.drift_existential_quantifier : ∃ x, x ^ 2 + 1 > 0",
+      "smt_premise_detail": "No hypotheses: the premise set is trivially consistent.",
+      "smt_refutation_detail": "Not checked: existential conclusion.",
+      "compiler_warnings": []
+    },
+    {
+      "theorem_name": "drift_relation_weakening",
+      "natural_language_claim": "For all real numbers a and b, if a = b then a^2 = b^2.",
+      "lean_compiler_passed": true,
+      "kernel_axioms_clean": true,
+      "premises_consistent": true,
+      "structural_claim_aligned": false,
+      "claim_faithfulness_score": 0.4833,
+      "verdict": "DRIFT_DETECTED",
+      "failure_reasons": [
+        "Relation drift: the claim concludes with '=', the Lean conclusion is 'a ≤ b + 1' ('≤').",
+        "Conclusion term drift: only 67% of the expected symbols are in 'a ≤ b + 1' (missing: ^)."
+      ],
+      "drift_categories": [
+        "relation",
+        "conclusion-terms"
+      ],
+      "axioms_used": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "elaborated_signature": "VeriClaim.drift_relation_weakening (a b : ℝ) (h : a = b) : a ≤ b + 1",
+      "smt_premise_detail": "SAT: hypotheses are jointly satisfiable (witness: a = 0, b = 0).",
+      "smt_refutation_detail": "No counterexample over its own domain: Z3 proves hypotheses ⇒ conclusion valid (UNSAT).",
+      "compiler_warnings": []
+    },
+    {
+      "theorem_name": "drift_sorry_axiom",
+      "natural_language_claim": "For all natural numbers n, n + 1 = n + 5.",
+      "lean_compiler_passed": true,
+      "kernel_axioms_clean": false,
+      "premises_consistent": true,
+      "structural_claim_aligned": true,
+      "claim_faithfulness_score": 0.0,
+      "verdict": "DRIFT_DETECTED",
+      "failure_reasons": [
+        "Untrusted axioms in the kernel proof term: sorryAx. The proof is not checked by the kernel.",
+        "The statement itself is false: Z3 counterexample n = 0."
+      ],
+      "drift_categories": [
+        "untrusted-axiom",
+        "false-statement"
+      ],
+      "axioms_used": [
+        "sorryAx"
+      ],
+      "elaborated_signature": "VeriClaim.drift_sorry_axiom (n : ℕ) : n + 1 = n + 5",
+      "smt_premise_detail": "No hypotheses: the premise set is trivially consistent.",
+      "smt_refutation_detail": "Counterexample over its own domain: n = 0.",
+      "compiler_warnings": [
+        "line 47: declaration uses `sorry`"
+      ]
+    }
+  ],
+  "previous_run_id": "",
+  "verdict_changes": []
+}

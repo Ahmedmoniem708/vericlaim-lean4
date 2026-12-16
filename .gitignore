@@ -1,0 +1,10 @@
+# Lean / Lake build output and downloaded dependencies
+.lake/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local audit history (regression store); reports are committed instead
+audit_history.db
